@@ -92,12 +92,12 @@ def reddit_search_API(keyword, date="All time", sort_by="Hot", num_of_posts=75):
         return None
     
     parsed_data = []
-    for post in raw_data:
-        parsed_post = {
+    parsed_data = [
+        {
             "title": post.get("title"),
             "url": post.get("url")
-        }
-        parsed_data.append(parsed_post)
+        } for post in raw_data
+    ]
 
     return {"parsed_posts": parsed_data, "total_found": len(parsed_data)}
 
@@ -129,13 +129,12 @@ def reddit_post_retrieval(urls, days_back=10, load_all_replies=False, comment_li
     if not raw_data:
         return None
     
+    parsed_comments = []
     parsed_comments = [
         {
             "comment_id": comment.get("comment_id"),
-            "content": comment.get("content"),
-            "date": comment.get("date"),
-            "parent_comment_id": comment.get("parent_comment_id"),
-            "post_title": comment.get("post_title")
+            "content": comment.get("comment"),
+            "date": comment.get("date_posted")
         } for comment in parsed_comments
     ]
 
