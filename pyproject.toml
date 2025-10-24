@@ -1,0 +1,12 @@
+[project]
+name = "ai-agent"
+version = "0.1.0"
+description = "Multi Source Research AI Agent"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain>=1.0.2",
+    "langchain-ollama>=1.0.0",
+    "langgraph>=1.0.1",
+    "python-dotenv>=1.1.1",
+]
