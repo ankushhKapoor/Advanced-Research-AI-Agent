@@ -5,6 +5,7 @@ from langgraph.graph.message import add_messages
 from langchain_ollama import ChatOllama
 from typing_extensions import TypedDict
 from pydantic import BaseModel, Field
+from web_operations import serp_search, reddit_search_API
 
 load_dotenv()
 
@@ -27,7 +28,7 @@ def google_search(state: State):
     user_question = state.get("user_question", "")
     print(f"Searching Google for: {user_question}")
 
-    google_results = []
+    google_results = serp_search(user_question, engine="google")
 
     return {"google_results": google_results}
 
@@ -35,7 +36,7 @@ def bing_search(state: State):
     user_question = state.get("user_question", "")
     print(f"Searching Bing for: {user_question}")
 
-    bing_results = []
+    bing_results = serp_search(user_question, engine="bing")
 
     return {"bing_results": bing_results}
 
@@ -43,7 +44,7 @@ def reddit_search(state: State):
     user_question = state.get("user_question", "")
     print(f"Searching Reddit for: {user_question}")
 
-    reddit_results = []
+    reddit_results = reddit_search_API(user_question)
 
     return {"reddit_results": reddit_results}
 
