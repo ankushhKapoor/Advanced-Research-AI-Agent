@@ -6,7 +6,7 @@ from typing import List, Dict, Any, Optional
 
 load_dotenv()
 
-def poll_snapshot_status(snapshot_id, max_attempts=60, delay=5):
+def poll_snapshot_status(snapshot_id, max_attempts=70, delay=7):
     api_key = os.getenv("BRIGHTDATA_API_KEY")
     progress_url = f"https://api.brightdata.com/datasets/v3/progress/{snapshot_id}"
     headers = {"Authorization": f"Bearer {api_key}"}

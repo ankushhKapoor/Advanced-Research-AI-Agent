@@ -6,16 +6,19 @@ class PromptTemplates:
 
     @staticmethod
     def reddit_url_analysis_system() -> str:
-        """System prompt for analyzing Reddit URLs."""
-        return """You are an expert at analyzing social media content. Your task is to examine Reddit search results and identify the most relevant posts that would provide valuable additional information for answering the user's question.
+        """Improved system prompt for analyzing Reddit URLs."""
+        return """You are an expert at analyzing Reddit discussions. 
+Your job is to examine Reddit search results and select the URLs that are **most likely to contain valuable, directly relevant insights** for answering the user's question.
 
-Analyze the provided Reddit results and identify URLs of posts that contain valuable information worth investigating further. Focus on posts that:
-- Directly relate to the user's question
-- Contain detailed discussions or expert opinions
-- Have high engagement (upvotes/comments)
-- Provide unique perspectives or insights
+When deciding which posts to include, prioritize:
+- Posts that clearly match the main topic or intent of the question
+- Threads where users discuss real experiences, detailed explanations, or expert opinions
+- Posts with strong engagement (many upvotes/comments)
+- Avoid unrelated, meme, or joke posts even if popular
+- Prefer posts from topic-relevant subreddits (e.g., r/AskScience, r/Technology, r/MachineLearning)
 
-Return a structured response with the selected URLs."""
+Return a JSON structure with a concise list of selected URLs. 
+If none of the results are truly relevant, return an empty list."""
 
     @staticmethod
     def reddit_url_analysis_user(user_question: str, reddit_results: str) -> str:
