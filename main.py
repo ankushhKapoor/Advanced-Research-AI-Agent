@@ -186,7 +186,7 @@ graph_builder.add_edge("synthesize_analyses", END)
 graph = graph_builder.compile()
 
 def run_chatbot():
-    print("Multi-Source Research Agent")
+    print("Advanced Research AI Agent")
     print("Type 'exit' to quit\n")
 
     while True:
